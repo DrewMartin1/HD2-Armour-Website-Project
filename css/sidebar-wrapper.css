@@ -1,0 +1,18 @@
+/* SIDEBAR WRAPPER //////////////////////////////////////////////////////////////////////////////////////////////
+    Positions the complete sidebar underneath the header.
+
+    NOTE: The wrapper contains both the expandable drawer and the constant sidebar rail.
+          The wrapper itself remains fixed while the rest of the page can continue to scroll.
+*/
+
+/* Wrapper positions the drawer and rail directly underneath the header and keeps them fixed on screen. */
+.Sidebar-Wrapper {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    height: calc(100vh - var(--header-height));
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    z-index: 10;
+}

@@ -1,0 +1,89 @@
+/* SIDEBAR DRAWER //////////////////////////////////////////////////////////////////////////////////////////////////
+    Styles the permanent sidebar rail that contains the sidebar controls and buttons.
+
+    NOTE: The rail is always visible, while the drawer is hidden by default and only opens when a section is selected.
+    INFO: Segment 1 of the rail contains the popout button, presets button and armour set button.
+    INFO: Segment 2 of the rail contains the helmet, armour and cape buttons.
+    INFO: Segment 3 of the rail contains the randomise button.
+*/
+
+/* Sidebar drawer: remains at zero width until the drawer is opened. */
+.Sidebar-Drawer {
+    width: 0;
+    height: 100%;
+    background-color: var(--colour-secondary-grey-background);
+    border-right: 2px solid var(--colour-border-grey);
+    overflow: hidden;
+    transition: width var(--transition-speed) ease;
+    flex-shrink: 0;
+}
+
+/* Open drawer: expands to the width defined by the global drawer variable. */
+.Sidebar-Drawer.open {
+    width: var(--drawer-width);
+}
+
+/* Drawer sections: each section fills the available drawer space but remains hidden until active. */
+.Drawer-Section {
+    display: none;
+    flex-direction: column;
+    width: var(--drawer-width);
+    height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+}
+
+/* Active section: display the selected section inside the drawer. */
+.Drawer-Section.active {
+    display: flex;
+}
+
+/* Section body: provides the flexible area used to contain the equipment entries. */
+.Section-Body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Section entries: displays equipment entries in a three-column grid. */
+.Section-Entries {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    justify-items: stretch;
+    gap: 18px 14px;
+    padding: 24px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Section scrollbar: keeps the scrollbar compact so it does not take up unnecessary drawer space. */
+.Section-Entries::-webkit-scrollbar {
+    width: 6px;
+}
+
+.Section-Entries::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.Section-Entries::-webkit-scrollbar-thumb {
+    background-color: var(--colour-border-grey);
+    border-radius: 3px;
+}
+
+.Section-Entries::-webkit-scrollbar-thumb:hover {
+    background-color: var(--colour-primary-yellow);
+}
+
+/* Locked section: prevents equipment entries from being selected while the slot is locked. */
+.Drawer-Section.locked .Entry-Wrapper {
+    opacity: 0.35;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* Selected entry remains fully visible even when the section is locked. */
+.Drawer-Section.locked .Entry-Wrapper.selected {
+    opacity: 1;
+}

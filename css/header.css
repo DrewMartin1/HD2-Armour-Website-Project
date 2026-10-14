@@ -1,0 +1,98 @@
+/* HEADER ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    Styles the page header containing the Helldivers logo, title and navigation links.
+
+    NOTE: The header height is stored in base.css and is also used by the sidebar wrapper
+    so the sidebar starts directly underneath the header.
+*/
+
+/* Header container: keeps logo, title and navigation aligned horizontally */
+.Header-Container {
+    height: var(--header-height);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-left: 0;
+
+    background-color: var(--colour-secondary-grey-background);
+    border-bottom: 0.125rem solid var(--colour-primary-yellow);
+    box-sizing: border-box;
+    position: relative;
+    z-index: 5;
+}
+
+/* Logo wrapper uses the same width as the sidebar rail so the two sections line up vertically */
+.Header-Logo-Wrap {
+    width: var(--rail-width);
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Logo image keeps its aspect ratio while fitting inside the header logo area. */
+.Header-Logo {
+    height: 3rem;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Header title: uses the main rem scale for the application title. */
+.Header-Text h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Accent portion of the title uses the primary yellow. */
+.Header-Title-Accent {
+    color: var(--colour-primary-yellow);
+}
+
+/* Plain portion of the title remains white. */
+.Header-Title-Plain {
+    color: #ffffff;
+}
+
+/* Navigation Bar: pushed to the right side of the header */
+.Header-Nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-left: auto;
+    padding-right: 2.5rem;
+}
+
+/* Navigation Bar Links: fill the header height and use borders to separate each link. */
+.Header-Nav a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 1.375rem;
+    color: var(--colour-title-grey);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-left: 0.0625rem solid var(--colour-border-grey);
+    transition: color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+}
+
+/* Add the matching right border to close the navigation group.
+NOTE: this is only for the last link in the navigation bar */
+.Header-Nav a:last-child {
+    border-right: 0.0625rem solid var(--colour-border-grey);
+}
+
+/* Hover state highlights the link */
+.Header-Nav a:hover {
+    color: #ffffff;
+    background-color: var(--colour-primary-black-selected);
+}
+
+/* Active page state uses yellow text and black background. */
+.Header-Nav a.active {
+    color: var(--colour-primary-yellow);
+    background-color: var(--colour-primary-black-selected);
+}

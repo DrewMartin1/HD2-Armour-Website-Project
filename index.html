@@ -4,9 +4,218 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HD2 Armour Customisation</title>
+    <link rel="icon" type="image/png" href="Images/Helldivers-Circle-Icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- HEADER /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
+    <div class="Header-Container">
+        <!-- Logo Picture -->
+        <div class="Header-Logo-Wrap">
+            <img class="Header-Logo" src="Images/Helldivers-Box-Icon.png" alt="Helldivers Logo">
+        </div>
+
+        <!-- Header Title -->
+        <div class="Header-Text">
+            <h1><span class="Header-Title-Accent">Helldivers 2</span> <span class="Header-Title-Plain">Armour Customisation</span></h1>
+        </div>
+
+        <!-- Header Navigation Pages -->
+        <nav class="Header-Nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="guide.html">Guide</a>
+        </nav>
+    </div>
+
+    <!-- SIDEBAR ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
+    <div class="Sidebar-Wrapper">
+
+        <!-- Sidebar Panels ///////////////////////////////////////////////////////////////-->
+        <div class="Sidebar-Drawer" id="sidebarDrawer">
+            <div class="Drawer-Section" data-section="helmet" id="section-helmet"></div>
+            <div class="Drawer-Section" data-section="armour" id="section-armour"></div>
+            <div class="Drawer-Section" data-section="cape" id="section-cape"></div>
+            <div class="Drawer-Section" data-section="armourset" id="section-armourset"></div>
+            <div class="Drawer-Section" data-section="presets" id="section-presets"></div>
+        </div>
+
+        <!-- Sidebar Buttons //////////////////////////////////////////////////////////////-->
+        <div class="Sidebar-Rail">
+
+            <!-- SEGMENT 1 of Sidebar [Arrow, Presets, Armour Set] ////////////////-->
+            <!-- Arrow Button: Open and close sidebar -->
+            <button class="Sidebar-Popout-Button" id="popoutButton" aria-label="Toggle sidebar">
+                <div class="Sidebar-Image-Border">
+                    <div class="Sidebar-Popout-Button-Icon">
+                        <img src="Images/Right-Arrows-Icon.png" alt="Arrow Icon">
+                    </div>
+                </div>
+            </button>
+
+            <!-- Presets Button: Open and close presets panel -->
+            <div class="Sidebar-Slot Sidebar-Slot-Standalone">
+                <div class="Standalone-Label">Presets</div>
+                <button class="Sidebar-Icon-Button" data-section="presets" aria-label="Saved presets">
+                    <div class="Sidebar-Image-Border">
+                        <div class="Sidebar-Presets-Container">
+                            <i class="fa-solid fa-bookmark Sidebar-Presets-Icon"></i>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Armour Set Button: Open and close armour set panel -->
+            <div class="Sidebar-Slot Sidebar-Slot-Standalone">
+                <div class="Standalone-Label">Armour Set</div>
+                <button class="Sidebar-Icon-Button" data-section="armourset" aria-label="Full armour sets">
+                    <div class="Sidebar-Image-Border">
+                        <div class="Sidebar-ArmourSet-Container" style="--icon-mask: url('Images/Helmet-Icon.png');">
+                            <img src="Images/Helmet-Icon.png" alt="Armour Set Icon">
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Horizontal Spacer between sidebar segments -->
+            <div class="Sidebar-Spacer"></div>
+
+            <!-- SEGMENT 2 of Sidebar [Helmet, Armour, Cape] ////////////////-->
+            <div class="Sidebar-Equip-Group">
+
+                <!-- Helmet Button: Open and close helmet panel -->
+                <div class="Sidebar-Slot" data-slot="helmet">
+                    <!-- Lock Button: Lock/unlock helmet slot (Default unlocked) -->
+                    <button class="Lock-Button" data-slot="helmet" aria-label="Lock helmet slot">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </button>
+                    <!-- Helmet Button -->
+                    <button class="Sidebar-Icon-Button" data-section="helmet" aria-label="Helmets">
+                        <div class="Sidebar-Image-Border">
+                            <div class="Sidebar-Helmet-Container" style="--icon-mask: url('Images/Helmet-Icon.png');">
+                                <img src="Images/Helmet-Icon.png" alt="Helmet Icon">
+                            </div>
+                        </div>
+                    </button>
+                    <div class="Equipped-Label" id="equipped-helmet"></div>
+                </div>
+
+                <!-- Armour Button: Open and close armour panel -->
+                <div class="Sidebar-Slot" data-slot="armour">
+                    <!-- Lock Button: Lock/unlock armour slot (Default unlocked) -->
+                    <button class="Lock-Button" data-slot="armour" aria-label="Lock armour slot">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </button>
+                    <!-- Armour Button -->
+                    <button class="Sidebar-Icon-Button" data-section="armour" aria-label="Armour">
+                        <div class="Sidebar-Image-Border">
+                            <div class="Sidebar-Armour-Container" style="--icon-mask: url('Images/Armour-Icon.png');">
+                                <img src="Images/Armour-Icon.png" alt="Armour Icon">
+                            </div>
+                        </div>
+                    </button>
+                    <div class="Equipped-Label" id="equipped-armour"></div>
+                </div>
+
+                <!-- Cape Button: Open and close cape panel -->
+                <div class="Sidebar-Slot" data-slot="cape">
+                    <!-- Lock Button: Lock/unlock cape slot (Default unlocked) -->
+                    <button class="Lock-Button" data-slot="cape" aria-label="Lock cape slot">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </button>
+                    <!-- Cape Button -->
+                    <button class="Sidebar-Icon-Button" data-section="cape" aria-label="Capes">
+                        <div class="Sidebar-Image-Border">
+                            <div class="Sidebar-Cape-Container" style="--icon-mask: url('Images/Cape-Icon.png');">
+                                <img src="Images/Cape-Icon.png" alt="Cape Icon">
+                            </div>
+                        </div>
+                    </button>
+                    <div class="Equipped-Label" id="equipped-cape"></div>
+                </div>
+
+            </div>
+
+            <!-- Horizontal Spacer between sidebar segments -->
+            <div class="Sidebar-Spacer"></div>
+
+            <!-- SEGMENT 3 of Sidebar [Randomise] ////////////////-->
+            <!-- Randomise Button: Randomise unlocked gear (Helmet, Armour, Cape) -->
+            <div class="Sidebar-Slot Sidebar-Slot-Standalone">
+                <div class="Standalone-Label">Randomise</div>
+                <button class="Sidebar-Randomise-Button" id="randomiseButton" aria-label="Randomise gear">
+                    <div class="Sidebar-Image-Border">
+                        <div class="Sidebar-Randomise-Container" style="--icon-mask: url('Images/Randomise-Icon.png');">
+                            <img src="Images/Randomise-Icon.png" alt="Randomise Icon">
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFO PANEL /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
+    <div class="Info-Panel-Stack">
+
+        <!-- CARD 1 - Save Preset //////////////////////////////////////////////////// -->
+        <div class="Info-Row">
+            <!-- External Card Button -->
+            <div class="Info-Button-Box">
+                <div class="Standalone-Label">Save Preset</div>
+                <!-- Preset Save Button: Open and close preset save card -->
+                <button class="Sidebar-Popout-Button Info-Popout-Button" id="presetPopoutButton" aria-label="Toggle save preset">
+                    <div class="Sidebar-Image-Border">
+                        <div class="Sidebar-Popout-Button-Icon">
+                            <i class="fa-solid fa-bookmark Sidebar-Presets-Icon"></i>
+                        </div>
+                    </div>
+                </button>
+            </div>
+            <!-- Preset Save Card: Content-->
+            <div class="Info-Drawer" id="presetDrawer">
+                <!-- Preset Save Content: Input field and confirm button -->
+                <div class="Preset-Save-Content" id="presetSaveContent">
+                    <input type="text" id="presetNameInput" class="Preset-Name-Input" maxlength="20" placeholder="Preset name (max 20 characters)">
+                    <button class="Preset-Confirm-Button" id="presetConfirmButton" type="button">Confirm</button>
+                </div>
+                <!-- Preset Saved Message: Displayed after saving a preset -->
+                <div class="Preset-Saved-Message" id="presetSavedMessage" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- CARD 2 - Armour Passive //////////////////////////////////////////////////// -->
+        <div class="Info-Row">
+            <!-- External Card Button -->
+            <div class="Info-Button-Box">
+                <div class="Standalone-Label">Armour Passive</div>
+                <!-- Armour Passive Button: Open and close armour passive info card -->
+                <button class="Sidebar-Popout-Button Info-Popout-Button" id="infoPopoutButton" aria-label="Toggle armour passive info">
+                    <div class="Sidebar-Image-Border">
+                        <div class="Sidebar-Popout-Button-Icon">
+                            <img id="infoArrowImg" src="Images/Right-Arrows-Icon.png" alt="Arrow Icon">
+                        </div>
+                    </div>
+                </button>
+            </div>
+            <!-- Armour Passive Info Card: Content -->
+            <div class="Info-Drawer" id="infoDrawer">
+                <!-- Armour Passive Icon -->
+                <div class="Info-Passive-Icon">
+                    <img id="passiveIconImg" src="" alt="Armour Passive Icon">
+                </div>
+                <!-- Armour Passive Text: Name and Description -->
+                <div class="Info-Passive-Text">
+                    <div class="Info-Passive-Name" id="passiveNameText"></div>
+                    <div class="Info-Passive-Description" id="passiveDescriptionText"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

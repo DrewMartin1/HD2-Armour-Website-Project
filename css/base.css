@@ -1,0 +1,41 @@
+/* ROOT VARIABLES AND GLOBAL DEFAULTS ////////////////////////////////////////////////////////////////////////
+    This file contains the root/global colours, dimensions and transition values.
+
+*/
+
+:root {
+    /* Main colours used throughout the application. */
+    --colour-secondary-grey-background: #181818;
+    --colour-border-grey: #363636;
+    --colour-title-grey: #9c9c9c;
+    --colour-primary-yellow: #f8e003;
+    --colour-primary-black: #0f0d12;
+    --colour-primary-black-selected: #1a171f;
+
+    /* Dimensions used by header, sidebar and equipment entries. */
+    --header-height: 5.625rem;
+    --rail-width: 6.25rem;
+    --drawer-width: 23.75rem;
+    --transition-speed: 0.35s;
+    --rail-edge-gap: 2.125rem;
+    --equipped-label-height: 1.625rem;
+    --entry-gear-name-height: 1.75rem;
+}
+
+/* Apply border-box sizing globally
+NOTE: Applied so padding and borders are included in an elements declared width and height. */
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Base page styling: removes browser margin and makes background black */
+body {
+    margin: 0;
+    background-color: var(--colour-primary-black);
+    color: #ffffff;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Roboto", sans-serif;
+}

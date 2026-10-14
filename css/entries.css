@@ -1,0 +1,81 @@
+/* SIDEBAR ENTRIES //////////////////////////////////////////////////////////////////////////////////////////////////
+    Styles gear entries when the sidebar is open.
+*/
+
+/* Entry wrapper: controls the overall size and interaction area of each equipment entry. */
+.Entry-Wrapper {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Entry item: provides the visual box used to represent an equipment entry. */
+.Entry-Item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: var(--colour-primary-black);
+    border: 1px solid var(--colour-border-grey);
+    overflow: hidden;
+    transition:
+        border-color var(--transition-speed) ease,
+        transform var(--transition-speed) ease;
+}
+
+/* Entry hover: slightly raises the entry and changes the border colour. */
+.Entry-Wrapper:hover .Entry-Item {
+    border-color: var(--colour-primary-yellow);
+    transform: translateY(-2px);
+}
+
+/* Entry selected: keeps the selected equipment visually highlighted. */
+.Entry-Wrapper.selected .Entry-Item {
+    border-color: var(--colour-primary-yellow);
+}
+
+/* Entry placeholder label: displays the temporary Style 1 / Style 2 / Style 3 text. */
+.Entry-Placeholder-Label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--colour-title-grey);
+    text-align: center;
+    padding: 0.375rem;
+    transition: color var(--transition-speed) ease;
+}
+
+/* Placeholder label hover: brighten the text when the entry is hovered. */
+.Entry-Wrapper:hover .Entry-Placeholder-Label {
+    color: #fff;
+}
+
+/* Placeholder label selected: use yellow text for the currently equipped entry. */
+.Entry-Wrapper.selected .Entry-Placeholder-Label {
+    color: var(--colour-primary-yellow);
+}
+
+/* Gear name: displays the equipment name underneath the entry. */
+.Entry-Gear-Name {
+    width: 100%;
+    height: var(--entry-gear-name-height);
+    margin-top: 0.375rem;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--colour-title-grey);
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color var(--transition-speed) ease;
+}
+
+/* Gear name hover: brighten the text when the entry is hovered. */
+.Entry-Wrapper:hover .Entry-Gear-Name {
+    color: #fff;
+}
+
+/* Gear name selected: use yellow text for the currently equipped entry. */
+.Entry-Wrapper.selected .Entry-Gear-Name {
+    color: var(--colour-primary-yellow);
+}

@@ -1,0 +1,125 @@
+/* INFORMATION CARDS //////////////////////////////////////////////////////////////////////////////////////////////////
+    Styles the information cards (located in the bottom right of the screen) that display:
+        1. The armour passive of the selected gear entry
+        2. The preset option to name and save the current gear setup (helemt, armour, cape)
+
+    NOTE: The information cards are hidden by default and only open when the arrow button is clicked.
+          Also note that the cards are positioned to be touching each other, but remain independent so they can be opened and closed separately
+*/
+
+/* Passive arrow: points towards the closed card when the information panel is closed. */
+#infoArrowImg {
+    transform: scaleX(-1);
+}
+
+/* Passive arrow rotated: points towards the open card when the information panel is expanded. */
+#infoArrowImg.rotated {
+    transform: scaleX(1);
+}
+
+/* Information card dimensions: shared sizing values used by each information row. */
+:root {
+    --info-panel-height: 150px;
+    --info-drawer-width: 340px;
+}
+
+/* Information panel stack: positions the cards against the bottom-right of the screen. */
+.Info-Panel-Stack {
+    position: fixed;
+    right: 0;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 20;
+}
+
+/* Information row: keeps the button and expandable drawer aligned horizontally. */
+.Info-Row {
+    height: var(--info-panel-height);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+/* Information button box: contains the card label and its popout button. */
+.Info-Button-Box {
+    background-color: var(--colour-primary-black);
+    border: 1px solid var(--colour-border-grey);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+    flex-shrink: 0;
+}
+
+/* Information popout button: removes the default bottom spacing used by sidebar popout buttons. */
+.Info-Popout-Button {
+    margin-bottom: 0;
+}
+
+/* Information drawer: remains collapsed until the corresponding information card is opened. */
+.Info-Drawer {
+    width: 0;
+    overflow: hidden;
+    background-color: var(--colour-secondary-grey-background);
+    border-top: 1px solid var(--colour-border-grey);
+    border-bottom: 1px solid var(--colour-border-grey);
+    display: flex;
+    align-items: center;
+    transition: width var(--transition-speed) ease;
+}
+
+/* Open information drawer: expands to display its contents. */
+.Info-Drawer.open {
+    width: var(--info-drawer-width);
+}
+
+/* Passive icon: provides the left-hand area for the armour passive image. */
+.Info-Passive-Icon {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+/* Passive icon image: keeps the image contained within the available icon area. */
+.Info-Passive-Icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Passive text: contains the passive name and description beside the icon. */
+.Info-Passive-Text {
+    width: calc(var(--info-drawer-width) - 90px);
+    flex-shrink: 0;
+    padding: 12px 24px 12px 0;
+    border-left: 1px solid var(--colour-border-grey);
+    margin-left: 4px;
+    padding-left: 16px;
+    overflow-y: auto;
+    max-height: 100%;
+    box-sizing: border-box;
+}
+
+/* Passive name: displays the temporary passive name in the primary yellow colour. */
+.Info-Passive-Name {
+    color: var(--colour-primary-yellow);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+/* Passive description: displays the temporary passive description underneath the name. */
+.Info-Passive-Description {
+    color: #fff;
+    font-size: 0.68rem;
+    line-height: 1.4;
+}

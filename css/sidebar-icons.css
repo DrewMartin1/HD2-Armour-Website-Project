@@ -1,0 +1,129 @@
+/* SIDEBAR ICONS ////////////////////////////////////////////////////////////////////////////////////////////////
+    Styles the visual boxes and icons used by the sidebar buttons.
+
+    NOTE: The cornered box graphic is used for the normal state and the solid yellow box is used for active sections.
+    NOTE: PNG icons use a masked overlay so the icon can become yellow without requiring separate yellow image files.
+
+    INFO: All the button icons except the Presets icon are PNG images, while the Presets icon is a Font Awesome icon so it is styled separately
+*/
+
+/* Inactive button border: uses the cornered box graphic as the normal state for sidebar buttons*/
+.Sidebar-Image-Border {
+    position: relative;
+    width: 4.75rem;
+    height: 4.75rem;
+    background-image: url("../Images/Cornered-Box-Icon.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter var(--transition-speed) ease;
+}
+
+/* Popout hover brightens its cornered box border */
+.Sidebar-Popout-Button:hover .Sidebar-Image-Border {
+    filter: brightness(1.3);
+}
+
+/* Active button border: replace the cornered box with the solid yellow box. */
+.Sidebar-Icon-Button.active .Sidebar-Image-Border {
+    background-image: url("../Images/Solid-Box-Icon-Yellow.png");
+}
+
+/* Equipment icons use a shared size so all button icons stay consistent [Helmet, Armour, Cape, Armour Set, Randomise]*/
+.Sidebar-Helmet-Container img,
+.Sidebar-Armour-Container img,
+.Sidebar-Cape-Container img,
+.Sidebar-ArmourSet-Container img,
+.Sidebar-Randomise-Container img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    
+    transition: transform var(--transition-speed) ease;
+}
+
+/* Popout Arrow Icon: is smaller than equipment icons, also starts brighter for visibility */
+.Sidebar-Popout-Button-Icon img {
+    width: 45%;
+    height: 45%;
+    object-fit: contain;
+    transition: transform var(--transition-speed) ease;
+    filter: brightness(1.3);
+}
+
+/* Open drawer state rotates the arrow by 180 degrees. */
+.Sidebar-Popout-Button-Icon img.rotated {
+    transform: rotate(180deg);
+}
+
+/* Icon containers use context for the masked yellow overlays [Helmet, Armour, Cape, Armour Set, Randomise] */
+.Sidebar-Helmet-Container,
+.Sidebar-Armour-Container,
+.Sidebar-Cape-Container,
+.Sidebar-ArmourSet-Container,
+.Sidebar-Presets-Container,
+.Sidebar-Randomise-Container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Presets Icon: uses a Font Awesome icon, so its active colour can be changed directly with color. */
+.Sidebar-Presets-Icon {
+    color: #ffffff;
+    font-size: 1.7rem;
+    transition: color var(--transition-speed) ease;
+}
+
+/* Presets active/hover state uses yellow text because it is a font icon rather than a PNG. */
+.Sidebar-Icon-Button.active .Sidebar-Presets-Icon,
+.Sidebar-Icon-Button:hover .Sidebar-Presets-Icon,
+.Info-Popout-Button:hover .Sidebar-Presets-Icon {
+    color: var(--colour-primary-yellow);
+}
+
+/* Masked overlays: create a yellow copy of each PNG icon to display */
+.Sidebar-Helmet-Container::after,
+.Sidebar-Armour-Container::after,
+.Sidebar-Cape-Container::after,
+.Sidebar-ArmourSet-Container::after,
+.Sidebar-Randomise-Container::after {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    background-color: var(--colour-primary-yellow);
+    -webkit-mask-image: var(--icon-mask);
+    mask-image: var(--icon-mask);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    pointer-events: none;
+}
+
+/* Active equipment section: display the yellow masked overlay while the section is selected. */
+.Sidebar-Icon-Button.active .Sidebar-Helmet-Container::after,
+.Sidebar-Icon-Button.active .Sidebar-Armour-Container::after,
+.Sidebar-Icon-Button.active .Sidebar-Cape-Container::after,
+.Sidebar-Icon-Button.active .Sidebar-ArmourSet-Container::after {
+    opacity: 1;
+}
+
+/* Hover feedback: display the same yellow overlay when the pointer is over an equipment button. */
+.Sidebar-Icon-Button:hover .Sidebar-Helmet-Container::after,
+.Sidebar-Icon-Button:hover .Sidebar-Armour-Container::after,
+.Sidebar-Icon-Button:hover .Sidebar-Cape-Container::after,
+.Sidebar-Icon-Button:hover .Sidebar-ArmourSet-Container::after,
+.Sidebar-Randomise-Button:hover .Sidebar-Randomise-Container::after {
+    opacity: 1;
+}
