@@ -91,6 +91,7 @@ export function buildEntryWrapper(section, entry, index) {
 // Build one drawer's entry grid from its current gear list
 // NOTE: This function uses ensureSectionBody() to create the section body and entries container if they do not already exist
 //       It also uses buildEntryWrapper() to create each entry for the section's gear list
+//       Displays empty Preset Section message if the section has no gear entries
 export function renderSection(section) {
 
     // Find or create the section's entry grid
@@ -100,8 +101,21 @@ export function renderSection(section) {
     // Remove any previous entries before rebuilding the section
     container.innerHTML = '';
 
+    // Display a message when the Presets section has no gear entries
+    if (section === 'presets') {
+        const emptyMsg = document.createElement('div');
+        emptyMsg.className = 'Section-Empty-Message';
+        emptyMsg.textContent = 'No presets saved yet.';
+        container.appendChild(emptyMsg);
+        return;
+    }
+
     // Get the equipment object for the section
     const equipmentSlot = equipment[section];
+
+    // Stop if the section does not correspond to an equipment slot
+    if (!equipmentSlot) return;
+
 
     // Build each gear item into a DOM entry
     equipmentSlot.gearList.forEach((entry, index) => {

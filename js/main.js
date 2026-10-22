@@ -34,6 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
         updateEquippedLabel(slot);
     });
 
+    // Render the Presets section
+    renderSection('presets');
+
     // Connect all sidebar interactions after the required elements have been rendered
     initSidebar();
 

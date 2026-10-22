@@ -123,3 +123,77 @@
     font-size: 0.68rem;
     line-height: 1.4;
 }
+
+/* Preset save content: contains the input field and confirm button for saving a preset. */
+.Preset-Save-Content {
+    width: calc(var(--info-drawer-width) - 32px);
+    height: calc(var(--info-panel-height) - 24px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px;
+    box-sizing: border-box;
+}
+
+/* Preset name input: allows the user to enter a name for the preset. */
+.Preset-Name-Input {
+    flex: 1 1 auto;
+    width: 100%;
+    background-color: var(--colour-primary-black);
+    border: 1px solid var(--colour-border-grey);
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Preset name input focus: removes the default browser outline and changes the border colour to yellow when focused. */
+.Preset-Name-Input:focus {
+    outline: none;
+    border-color: var(--colour-primary-yellow);
+}
+
+/* Preset confirm button: allows the user to confirm and save the preset. */
+.Preset-Confirm-Button {
+    align-self: flex-end;
+    margin-top: 10px;
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--colour-border-grey);
+    color: #ffffff;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* Preset confirm button hover: changes the text and border colour to yellow when hovered. */
+.Preset-Confirm-Button:hover {
+    color: var(--colour-primary-yellow);
+    border-color: var(--colour-primary-yellow);
+}
+
+/* Preset saved message: displays a confirmation message when the preset is successfully saved. */
+.Preset-Saved-Message {
+    width: calc(var(--info-drawer-width) - 32px);
+    height: calc(var(--info-panel-height) - 24px);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    color: var(--colour-primary-yellow);
+    font-size: 0.75rem;
+    box-sizing: border-box;
+}
+
+/* Presets empty message: displays a message when there are no presets saved. */
+.Section-Empty-Message {
+    grid-column: 1 / -1;
+    color: var(--colour-title-grey);
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 40px 20px;
+}

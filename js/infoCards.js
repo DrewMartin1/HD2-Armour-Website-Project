@@ -13,11 +13,22 @@ const PASSIVE_NAME = 'PASSIVE NAME';
 // Passive description.
 const PASSIVE_DESCRIPTION = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
 
+// PRESET INFO
+const PRESET_NAME_MAX_LENGTH = 20;
+
 
 // Initialise the info card content and it's interactions
 export function initInfoCards() {
 
-    // Find card elements 
+    // Find card elements for PRESET CARD
+    const presetDrawer = document.getElementById('presetDrawer');
+    const presetPopoutButton = document.getElementById('presetPopoutButton');
+    const presetSaveContent = document.getElementById('presetSaveContent');
+    const presetNameInput = document.getElementById('presetNameInput');
+    const presetConfirmButton = document.getElementById('presetConfirmButton');
+    const presetSavedMessage = document.getElementById('presetSavedMessage');
+
+    // Find card elements for PASSIVE CARD
     const infoDrawer = document.getElementById('infoDrawer');
     const infoPopoutButton = document.getElementById('infoPopoutButton');
     const infoArrowImg = document.getElementById('infoArrowImg');
@@ -31,7 +42,7 @@ export function initInfoCards() {
     passiveNameText.textContent = PASSIVE_NAME;
     passiveDescriptionText.textContent = PASSIVE_DESCRIPTION;
 
-    // Toggle the drawer and synchronise the arrow direction
+    // Passive Card: Toggle the drawer and synchronise the arrow direction
     infoPopoutButton.addEventListener('click', () => {
 
         // CSS open card class is toggled and the new state is returned
@@ -39,5 +50,12 @@ export function initInfoCards() {
 
         // Rotate the arrow only when the drawer has been opened
         infoArrowImg.classList.toggle('rotated', isOpen);
+    });
+
+    // Preset Card: Toggle the drawer
+    presetPopoutButton.addEventListener('click', () => {
+        
+        // CSS open card class is toggled and the new state is returned
+        presetDrawer.classList.toggle('open');
     });
 }
