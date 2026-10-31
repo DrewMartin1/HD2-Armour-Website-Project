@@ -6,6 +6,7 @@ INFO: The renderer is responsible only for displaying equipment state
 
 import { equipment } from './state.js';
 import { selectGear } from './gear.js';
+import { savedPresets, applyPreset } from './presets.js';
 
 // Equipment types that contain selectable gear (NOTE: must implement presets and armour sets later)
 const EQUIPMENT_SECTIONS = ['helmet', 'armour', 'cape'];
@@ -70,8 +71,22 @@ export function buildEntryWrapper(section, entry, index) {
     wrapper.appendChild(item);
     wrapper.appendChild(gearLabel);
 
+    // Preset entries apply the saved equipment combination when clicked
+    if (section === 'presets') {
+
+        wrapper.addEventListener('click', () => {
+
+            // Apply the saved preset to all unlocked equipment slots
+            applyPreset(entry);
+
+            // Refresh the equipment UI after applying the preset
+            ['helmet', 'armour', 'cape'].forEach(slot => {
+                refreshEquipmentUI(slot);
+            });
+        });
+
     // Only the sections in EQUIPMENT_SECTIONS are selectable [Helmet, Armour, Cape] and will have their entries highlighted when selected
-    if (EQUIPMENT_SECTIONS.includes(section)) {
+    } else if (EQUIPMENT_SECTIONS.includes(section)) {
 
         // Mark the entry as selected when its index matches the equipped index
         if (index === equipmentSlot.gearIndex) {
@@ -101,8 +116,22 @@ export function renderSection(section) {
     // Remove any previous entries before rebuilding the section
     container.innerHTML = '';
 
-    // Display a message when the Presets section has no gear entries
+    // Get the correct list of entries for the requested section
+    let sourceList;
+
     if (section === 'presets') {
+        sourceList = savedPresets;
+    } else {
+        const equipmentSlot = equipment[section];
+
+        // Stop if the section does not correspond to an equipment slot
+        if (!equipmentSlot) return;
+
+        sourceList = equipmentSlot.gearList;
+    }
+
+    // Display a message when the Presets section has no saved presets
+    if (section === 'presets' && sourceList.length === 0) {
         const emptyMsg = document.createElement('div');
         emptyMsg.className = 'Section-Empty-Message';
         emptyMsg.textContent = 'No presets saved yet.';
@@ -110,15 +139,8 @@ export function renderSection(section) {
         return;
     }
 
-    // Get the equipment object for the section
-    const equipmentSlot = equipment[section];
-
-    // Stop if the section does not correspond to an equipment slot
-    if (!equipmentSlot) return;
-
-
     // Build each gear item into a DOM entry
-    equipmentSlot.gearList.forEach((entry, index) => {
+    sourceList.forEach((entry, index) => {
         container.appendChild(
             buildEntryWrapper(section, entry, index)
         );

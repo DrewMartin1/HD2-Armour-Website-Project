@@ -5,6 +5,7 @@ and it renders the active equipment sections, and then connects the sidebar and 
 */
 
 import { equipment } from './state.js';
+import { loadSavedPresets } from './presets.js';
 
 // PLACEHOLDER DATA /////////////////////////
 import { loadPlaceholderData } from './placeholderData.js';
@@ -23,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // USE PLACEHOLDER DATA //////////////////////////
     loadPlaceholderData();
+
+    // Load any saved presets
+    loadSavedPresets();
 
     // Render Helmet, Armour and Cape sections
     Object.keys(equipment).forEach(slot => {
